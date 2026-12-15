@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes | Yogi Academy</title>
+    <link rel="stylesheet" href="css/students.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #1f2937;
+        }
+
+        .main-content {
+            padding: 25px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px;
+            font-size: 27px;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .primary-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.04);
+        }
+
+        .stat-card .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #e0e7ff;
+            color: #4338ca;
+        }
+
+        .stat-card p {
+            color: #6b7280;
+            margin: 0 0 8px;
+        }
+
+        .stat-card h2 {
+            margin: 10px 0 0;
+            font-size: 29px;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.04);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            color: #6b7280;
+            background: #f9fafb;
+            font-size: 13px;
+        }
+
+        .class-name {
+            font-weight: bold;
+        }
+
+        .section-tag {
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        .active-tag {
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .inactive-tag {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .action-btn {
+            padding: 8px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 4px;
+        }
+
+        .edit-btn {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(17,24,39,.55);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+        }
+
+        .close-btn {
+            border: none;
+            background: transparent;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 11px;
+            box-sizing: border-box;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .secondary-btn {
+            background: #e5e7eb;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #message {
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            .main-content {
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <div class="page-header">
+        <div>
+            <h1><i class="fas fa-school"></i> Class Management</h1>
+            <p>Manage school classes, sections and teachers</p>
+        </div>
+
+        <button class="primary-btn" id="addClassBtn">
+            <i class="fas fa-plus"></i> Add New Class
+        </button>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Total Classes</p>
+                <div class="stat-icon">
+                    <i class="fas fa-school"></i>
+                </div>
+            </div>
+            <h2 id="totalClasses">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Active Classes</p>
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+            <h2 id="activeClasses">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <p>Total Sections</p>
+                <div class="stat-icon">
+                    <i class="fas fa-layer-group"></i>
+                </div>
+            </div>
+            <h2 id="totalSections">0</h2>
+        </div>
+    </div>
+
+    <!-- Classes Table -->
+    <div class="panel">
+
+        <div class="panel-header">
+            <h2>All Classes</h2>
+
+            <div class="filters">
+                <input type="search" id="searchClass"
+                       placeholder="Search classes...">
+
+                <select id="classStatusFilter">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+
+                <button class="secondary-btn" id="refreshClassesBtn">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Class Name</th>
+                        <th>Section</th>
+                        <th>Class Teacher</th>
+                        <th>Room</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="classTableBody">
+                    <tr>
+                        <td colspan="8">Loading classes...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="classTotal">Total: 0 classes</p>
+
+    </div>
+</div>
+
+<!-- Add / Edit Modal -->
+<div class="modal" id="classModal">
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2 id="classModalTitle">Add New Class</h2>
+            <button class="close-btn" type="button"
+                    id="closeClassModal">&times;</button>
+        </div>
+
+        <form id="classForm">
+
+            <input type="hidden" id="classId">
+
+            <div class="form-group">
+                <label for="className">Class Name *</label>
+                <select id="className" required>
+                    <option value="">Choose class</option>
+                    <option value="LKG">LKG</option>
+                    <option value="UKG">UKG</option>
+                    <option value="1">Class 1</option>
+                    <option value="2">Class 2</option>
+                    <option value="3">Class 3</option>
+                    <option value="4">Class 4</option>
+                    <option value="5">Class 5</option>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8">Class 8</option>
+                    <option value="9">Class 9</option>
+                    <option value="10">Class 10</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="sectionName">Section *</label>
+                <select id="sectionName" required>
+                    <option value="">Choose section</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="classTeacher">Class Teacher</label>
+                <select id="classTeacher">
+                    <option value="">Select teacher</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="roomNumber">Room Number</label>
+                <input type="text" id="roomNumber"
+                       placeholder="Example: 101">
+            </div>
+
+            <div class="form-group">
+                <label for="classCapacity">Student Capacity *</label>
+                <input type="number" id="classCapacity"
+                       min="1" max="200" required
+                       placeholder="Example: 40">
+            </div>
+
+            <div class="form-group">
+                <label for="classStatus">Status</label>
+                <select id="classStatus">
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+
+            <p id="message"></p>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn"
+                        id="cancelClassBtn">Cancel</button>
+
+                <button type="submit" class="primary-btn"
+                        id="saveClassBtn">Save Class</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="js/classes.js"></script>
+
+</body>
+</html>

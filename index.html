@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yogi Ram Surath Kumar Educational Academy</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #222;
+            background: #fff;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a{
+            text-decoration: none;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: rgba(255,255,255,0.96);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: #287903 !important;
+        }
+        
+.logo {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.logo img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+.brand-text {
+    line-height: 1.2;
+}
+.brand-title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+        .brand-subtitle {
+            font-size: 10px;
+            color: #777;
+        }
+
+        .navbar-nav .nav-link {
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 0 7px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #173b6c;
+        }
+
+        .login-btn {
+            background: #173b6c;
+            color: white !important;
+            padding: 9px 20px !important;
+            border-radius: 25px;
+        }
+
+        .login-btn:hover {
+            background: #0d294d;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            border-radius: 12px;
+            padding: 8px;
+        }
+
+        .dropdown-item {
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .dropdown-item:hover {
+            background: #eef4fb;
+            color: #173b6c;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .slider-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .slider-item.active {
+            opacity: 1;
+        }
+
+        .slider-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slider-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                rgba(7,32,61,0.94),
+                rgba(7,32,61,0.72),
+                rgba(7,32,61,0.25)
+            );
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            color: white;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Slider Controls */
+        .slider-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 4;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .slider-dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            z-index: 4;
+        }
+
+        .slider-arrow:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .slider-prev {
+            left: 30px;
+        }
+
+        .slider-next {
+            right: 30px;
+        }
+
+        /* ================= IMAGE MODAL ================= */
+
+        .logo {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .image-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            animation: zoomIn 0.3s ease;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #ffd166;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #ffd166;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #e8edf3;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-custom {
+            background: #ffd166;
+            color: #173b6c;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary-custom:hover {
+            background: white;
+            color: #173b6c;
+        }
+
+        .btn-outline-custom {
+            border: 1px solid white;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-outline-custom:hover {
+            background: white;
+            color: #173b6c;
+        }
+
+        /* ================= INFO CARDS ================= */
+
+        .info-section {
+            margin-top: -55px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: #eef4fb;
+            color: #173b6c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .info-card h5 {
+            font-weight: 600;
+            font-size: 17px;
+        }
+
+        .info-card p {
+            color: #777;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* ================= ABOUT ================= */
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: #173b6c;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+        }
+
+        .about-content {
+            padding-left: 30px;
+        }
+
+        .about-content h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #173b6c;
+            margin-bottom: 18px;
+        }
+
+        .about-content p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .about-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .about-list li {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .about-list i {
+            color: #173b6c;
+            margin-right: 10px;
+        }
+
+        /* ================= ACADEMICS ================= */
+
+        .academics {
+            background: #f7f9fc;
+        }
+
+        .class-card {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 15px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .class-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+        }
+
+        .class-icon {
+            font-size: 30px;
+            color: #173b6c;
+            margin-bottom: 15px;
+        }
+
+        .class-card h5 {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .class-card p {
+            color: #777;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* ================= FEATURES ================= */
+
+        .feature-card {
+            padding: 30px;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #173b6c;
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 28px;
+            color: #173b6c;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h5 {
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* ================= CTA ================= */
+
+        .cta {
+            background: #173b6c;
+            color: white;
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #d8e1ec;
+            margin-bottom: 25px;
+        }
+        /*===============Contact=================*/
+    .contact-card {
+        background: #ffffff;
+        padding: 35px 25px;
+        text-align: center;
+        border-radius: 18px;
+        height: 100%;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+        transition: 0.3s;
+    }
+
+.contact-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.contact-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-size: 25px;
+}
+
+.contact-card h4 {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.contact-card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* Contact Information */
+
+.contact-info div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    color: #475569;
+}
+
+.contact-info i {
+    color: #2563eb;
+    width: 22px;
+}
+
+
+/* Contact Form */
+
+.contact-form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+.contact-form .form-control {
+    border: 1px solid #e2e8f0;
+    padding: 13px 15px;
+    border-radius: 10px;
+}
+
+.contact-form .form-control:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+}
+
+.contact-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+
+    padding: 13px 25px;
+    border-radius: 30px;
+
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #0c2038;
+            color: white;
+            padding: 55px 0 20px;
+        }
+
+        .footer-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        footer p,
+        footer li {
+            color: #b9c5d2;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        footer ul li {
+            margin-bottom: 7px;
+        }
+
+        footer a {
+            color: #b9c5d2;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #9ba9b8;
+            font-size: 12px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 991px) {
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .slider-arrow {
+                width: 45px;
+                height: 45px;
+                font-size: 16px;
+            }
+
+            .slider-prev {
+                left: 15px;
+            }
+
+            .slider-next {
+                right: 15px;
+            }
+
+            .about-content {
+                padding-left: 0;
+                margin-top: 30px;
+            }
+
+            .navbar-nav {
+                padding-top: 15px;
+            }
+
+            .login-btn {
+                display: inline-block;
+                width: fit-content;
+                margin-top: 8px;
+            }
+        }
+
+        @media (max-width: 576px) {
+
+            .hero {
+                min-height: 580px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .slider-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+
+            .slider-prev {
+                left: 10px;
+            }
+
+            .slider-next {
+                right: 10px;
+            }
+
+            .slider-controls {
+                bottom: 20px;
+                gap: 8px;
+            }
+
+            .slider-dot {
+                width: 10px;
+                height: 10px;
+            }
+
+            .slider-dot.active {
+                width: 25px;
+            }
+
+            .modal-content {
+                max-width: 95%;
+                max-height: 80vh;
+            }
+
+            .modal-close {
+                top: -35px;
+                font-size: 24px;
+            }
+
+            .section {
+                padding: 65px 0;
+            }
+
+            .section-title h2 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <a class="navbar-brand" href="index.html">
+
+            <div class="logo" onclick="openImageModal(event)">
+                
+                <img src="images/logo.jpeg" alt="School Logo">
+              
+            </div>
+
+            <div class="brand-text">
+                <div class="brand-title">
+                    Yogi Ram Surath Kumar
+                </div>
+
+                <div class="brand-subtitle">
+                    Educational Academy
+                </div>
+            </div>
+
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#academics">Academics</a>
+                </li>
+
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+
+                <!-- LOGIN -->
+
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link login-btn"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown">
+
+                        <i class="fa-solid fa-right-to-bracket me-1"></i>
+                        Login
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="admin-login.html">
+                                <i class="fa-solid fa-user-shield me-2"></i>
+                                Admin Login
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="staff-login.html">
+                                <i class="fa-solid fa-chalkboard-user me-2"></i>
+                                Staff Login
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" href="student-login.html">
+                                <i class="fa-solid fa-user-graduate me-2"></i>
+                                Student Login
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <!-- Image Slider -->
+    <div class="hero-slider">
+        <div class="slider-item active">
+            <img src="images/image2.jpeg">
+        </div>
+        <div class="slider-item">
+            <img src="images/image1.jpeg">
+        </div>
+        <div class="slider-item">
+            <img src="images/image3.jpeg">
+        </div>
+        <div class="slider-item">
+            <img src="images/image4.jpeg">
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="slider-overlay"></div>
+
+    <!-- Slider Controls -->
+    <div class="slider-controls">
+        <div class="slider-dot active" onclick="currentSlide(0)"></div>
+        <div class="slider-dot" onclick="currentSlide(1)"></div>
+        <div class="slider-dot" onclick="currentSlide(2)"></div>
+        <div class="slider-dot" onclick="currentSlide(3)"></div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button class="slider-arrow slider-prev" onclick="changeSlide(-1)">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button class="slider-arrow slider-next" onclick="changeSlide(1)">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <!-- Hero Content -->
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-tag">
+                <i class="fa-solid fa-star me-2"></i>
+                Excellence in Education
+            </div>
+
+            <h1>
+                Inspiring Minds.<br>
+                <span>Building Futures.</span>
+            </h1>
+
+            <p>
+                Welcome to Yogi Ram Surath Kumar Educational Academy.
+                We provide quality education and a supportive learning
+                environment for students from LKG to 12th Standard.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#about" class="btn-primary-custom">
+                    Discover Our School
+                    <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+
+                <a href="#contact" class="btn-outline-custom">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INFO CARDS ================= -->
+
+<section class="info-section">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="info-card lazy-card">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <h5>LKG – 12th Standard</h5>
+
+                    <p>
+                        Complete school education with a strong academic foundation.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="info-card lazy-card">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+
+                    <h5>Experienced Staff</h5>
+
+                    <p>
+                        Dedicated teachers focused on student growth and development.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-12">
+
+                <div class="info-card lazy-card">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+
+                    <h5>Smart Learning</h5>
+
+                    <p>
+                        Technology-enabled learning for a better educational experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="section" id="about">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>About Us</span>
+
+            <h2>Learning Beyond Classrooms</h2>
+
+        </div>
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <img
+                    src="images/WhatsApp Image 2026-09-09 at 8.56.04 PM.jpeg"
+                    class="about-image"
+                    alt="School Classroom">
+
+            </div>
+            <div class="col-lg-6">
+
+                <div class="about-content">
+
+                    <h2>Education with Purpose</h2>
+
+                    <p>
+                        Yogi Ram Surath Kumar Educational Academy is committed
+                        to creating a positive and inspiring environment where
+                        every student can learn, grow and achieve their goals.
+                    </p>
+
+                    <p>
+                        Our academic journey supports students from
+                        <strong>LKG to 12th Standard</strong> with dedicated
+                        teachers, modern learning methods and value-based education.
+                    </p>
+
+                    <ul class="about-list">
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Student-focused education
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Experienced teaching staff
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Academic and extracurricular development
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Safe and supportive learning environment
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ACADEMICS ================= -->
+
+<section class="section academics" id="academics">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>Academics</span>
+
+            <h2>Classes We Offer</h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="class-card">
+
+                    <div class="class-icon">
+                        <i class="fa-solid fa-child"></i>
+                    </div>
+
+                    <h5>Primary</h5>
+
+                    <p>
+                        LKG – 5th Standard
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="class-card">
+
+                    <div class="class-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h5>Middle School</h5>
+
+                    <p>
+                        6th – 8th Standard
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="class-card">
+
+                    <div class="class-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <h5>High School</h5>
+
+                    <p>
+                        9th – 10th Standard
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="class-card">
+
+                    <div class="class-icon">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+
+                    <h5>Higher Secondary</h5>
+
+                    <p>
+                        11th – 12th Standard
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <h2>Empowering Every Student to Succeed</h2>
+
+        <p>
+            Join us in creating a brighter future through quality education.
+        </p>
+
+        <a href="#contact" class="btn-primary-custom">
+            Get in Touch
+            <i class="fa-solid fa-arrow-right ms-2"></i>
+        </a>
+
+    </div>
+
+</section>
+ 
+<!-- ================= CONTACT ================= -->
+
+<section class="section" id="contact">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <span>CONTACT US</span>
+
+            <h2>Get In Touch With Us</h2>
+
+            <p>
+                We are happy to help you with admissions,
+                academics and other school-related enquiries.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Address -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <h4>Our Address</h4>
+
+                    <p>
+                        Yogi Ram Surath Kumar<br>
+                        Educational Academy<br>
+                        Tamil Nadu, India
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Phone -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <h4>Phone Number</h4>
+
+                    <p>
+                        +91 8939703859<br>
+                        +91 7418838246
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <h4>Email Address</h4>
+
+                    <p>
+                        info@school.com<br>
+                        admin@school.com
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Contact Form -->
+
+        <div class="row mt-5 align-items-center">
+
+            <div class="col-lg-5">
+
+                <h3 class="fw-bold">
+                    Have Any Questions?
+                </h3>
+
+                <p class="text-muted mt-3">
+                    Fill out the form and our administration
+                    will get back to you as soon as possible.
+                </p>
+
+                <div class="contact-info mt-4">
+
+                    <div>
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Monday – Saturday</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Working Days</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-7">
+
+                <div class="contact-form">
+
+                    <form>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Your Name"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    placeholder="Email Address"
+                                    required>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    placeholder="Subject"
+                                    required>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <textarea
+                                    class="form-control"
+                                    rows="5"
+                                    placeholder="Your Message"
+                                    required></textarea>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <button
+                                    type="submit"
+                                    class="contact-btn">
+
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    Send Message
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer id="contact">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-5">
+
+                <div class="footer-title">
+                    Yogi Ram Surath Kumar Educational Academy
+                </div>
+
+                <p>
+                    Providing quality education from LKG to 12th Standard
+                    and helping students build a strong foundation for their future.
+                </p>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="footer-title">
+                    Quick Links
+                </div>
+
+                <ul>
+
+                    <li>
+                        <a href="#home">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#about">About</a>
+                    </li>
+
+                    <li>
+                        <a href="#academics">Academics</a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="footer-title">
+                    Contact Us
+                </div>
+
+                <p>
+                    <i class="fa-solid fa-location-dot me-2"></i>
+                    School Address
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone me-2"></i>
+                    +91 7418838246
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope me-2"></i>
+                    yogiram@gmail.com
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 Yogi Ram Surath Kumar Educational Academy.
+            All Rights Reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Image Modal -->
+<div id="imageModal" class="image-modal" onclick="closeImageModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <span class="modal-close" onclick="closeImageModal()">&times;</span>
+        <img src="images/logo.jpeg" alt="School Logo - Full View">
+    </div>
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Hero Slider JavaScript -->
+<script>
+    let currentSlideIndex = 0;
+    let sliderInterval;
+
+    function showSlide(index) {
+        const slides = document.querySelectorAll('.slider-item');
+        const dots = document.querySelectorAll('.slider-dot');
+
+        // Wrap around if index is out of bounds
+        if (index >= slides.length) {
+            currentSlideIndex = 0;
+        } else if (index < 0) {
+            currentSlideIndex = slides.length - 1;
+        } else {
+            currentSlideIndex = index;
+        }
+
+        // Remove active class from all slides and dots
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+
+        // Add active class to current slide and dot
+        slides[currentSlideIndex].classList.add('active');
+        dots[currentSlideIndex].classList.add('active');
+    }
+
+    function changeSlide(direction) {
+        clearInterval(sliderInterval);
+        showSlide(currentSlideIndex + direction);
+        autoSlide();
+    }
+
+    function currentSlide(index) {
+        clearInterval(sliderInterval);
+        showSlide(index);
+        autoSlide();
+    }
+
+    function autoSlide() {
+        sliderInterval = setInterval(() => {
+            showSlide(currentSlideIndex + 1);
+        }, 5000); // Change slide every 5 seconds
+    }
+
+    // Initialize slider
+    document.addEventListener('DOMContentLoaded', () => {
+        autoSlide();
+    });
+
+    // Image Modal Functions
+    function openImageModal(event) {
+        event.preventDefault();
+        const modal = document.getElementById('imageModal');
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeImageModal(event) {
+        if (event && event.stopPropagation) {
+            event.stopPropagation();
+        }
+        const modal = document.getElementById('imageModal');
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeImageModal();
+        }
+    });
+</script>
+
+</body>
+</html>

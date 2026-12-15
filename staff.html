@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Staff Management - Yogi Academy</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Reuse existing academy dashboard styles -->
+    <link rel="stylesheet" href="css/students.css">
+
+    <!-- Staff-specific styling -->
+    <style>
+        .staff-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .staff-stat-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.05);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .staff-stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            background: #e9efff;
+            color: #315ee7;
+            flex-shrink: 0;
+        }
+
+        .staff-stat-card p {
+            font-size: 13px;
+            color: #718096;
+            margin-bottom: 7px;
+        }
+
+        .staff-stat-card h3 {
+            font-size: 25px;
+        }
+
+        .staff-filters {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .staff-filters select {
+            padding: 12px;
+            border: 1px solid #dfe4ee;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .staff-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .staff-table-wrapper table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        .staff-table-wrapper th,
+        .staff-table-wrapper td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+            white-space: nowrap;
+        }
+
+        .staff-table-wrapper th {
+            background: #f8faff;
+        }
+
+        .staff-avatar {
+            display: inline-grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            margin-right: 9px;
+            background: #e9efff;
+            color: #315ee7;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+
+        .staff-status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .staff-status.active {
+            background: #e0f8e9;
+            color: #167344;
+        }
+
+        .staff-status.inactive {
+            background: #ffe8e8;
+            color: #b42318;
+        }
+
+        .staff-action {
+            padding: 8px 10px;
+            margin: 2px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .view-action {
+            background: #e8efff;
+            color: #315ee7;
+        }
+
+        .edit-action {
+            background: #fff1d6;
+            color: #8a5b00;
+        }
+
+        .delete-action {
+            background: #ffe8e8;
+            color: #b42318;
+        }
+
+        .staff-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, .6);
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .staff-modal.show {
+            display: flex;
+        }
+
+        .staff-modal-content {
+            width: 100%;
+            max-width: 850px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 14px;
+        }
+
+        .staff-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .staff-modal-header p {
+            color: #718096;
+            margin-top: 6px;
+        }
+
+        .staff-close {
+            background: #f0f2f7;
+            border: 0;
+            border-radius: 7px;
+            padding: 10px 13px;
+            cursor: pointer;
+        }
+
+        .staff-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .staff-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .staff-form-group label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .staff-form-group label span {
+            color: #e53935;
+        }
+
+        .staff-form-group input,
+        .staff-form-group select,
+        .staff-form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dfe4ee;
+            border-radius: 8px;
+            background: #fff;
+            font: inherit;
+        }
+
+        .staff-form-group input:focus,
+        .staff-form-group select:focus {
+            outline: 2px solid #cbd8ff;
+            border-color: #315ee7;
+        }
+
+        .staff-form-group small {
+            color: #718096;
+        }
+
+        .staff-form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .staff-cancel-btn,
+        .staff-save-btn {
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .staff-cancel-btn {
+            background: #edf0f5;
+            color: #344054;
+        }
+
+        .staff-save-btn {
+            background: #315ee7;
+            color: #fff;
+        }
+
+        .staff-message {
+            margin-top: 14px;
+            white-space: pre-wrap;
+            font-size: 14px;
+        }
+
+        .staff-view-card {
+            max-width: 620px;
+        }
+
+        .staff-detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .staff-detail-row span {
+            color: #718096;
+        }
+
+        .staff-detail-row strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 1000px) {
+            .staff-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .staff-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .staff-stat-card {
+                padding: 12px;
+                gap: 9px;
+            }
+
+            .staff-stat-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .staff-stat-card h3 {
+                font-size: 21px;
+            }
+
+            .staff-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .staff-modal-content {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo-area">
+            <h2>Yogi Academy</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="admin-dashboard.html">
+                <i class="fa-solid fa-gauge"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="students.html">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="staff.html" class="active">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span>Staff</span>
+            </a>
+
+            <a href="classes.html">
+                <i class="fa-solid fa-school"></i>
+                <span>Classes</span>
+            </a>
+
+            <a href="subjects.html">
+                <i class="fa-solid fa-book"></i>
+                <span>Subjects</span>
+            </a>
+
+            <a href="attendance.html">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="marks.html">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Marks</span>
+            </a>
+
+            <a href="fees.html">
+                <i class="fa-solid fa-money-bill"></i>
+                <span>Fees</span>
+            </a>
+
+            <a href="notices.html">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Notices</span>
+            </a>
+
+            <a href="admin-profile.html">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+        </div>
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuBtn" type="button"
+                    aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="page-title">
+                <h1>Staff Management</h1>
+                <p>Manage academy staff and teacher allocations</p>
+            </div>
+
+            <div class="admin-info">
+                <div class="notification">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>0</span>
+                </div>
+
+                <div class="admin-name" id="adminName">Admin</div>
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+        <section class="content">
+
+            <!-- PAGE HEADER -->
+            <div class="content-header">
+                <div>
+                    <h2>Staff Members</h2>
+                    <p>Add, view, edit, delete and allocate staff.</p>
+                </div>
+
+                <button class="add-student-btn" id="addStaffBtn" type="button">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Staff
+                </button>
+            </div>
+
+
+            <!-- ================= STATISTICS ================= -->
+            <div class="staff-stats">
+
+                <div class="staff-stat-card">
+                    <div class="staff-stat-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <p>Total Staff</p>
+                        <h3 id="totalStaff">0</h3>
+                    </div>
+                </div>
+
+                <div class="staff-stat-card">
+                    <div class="staff-stat-icon">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <div>
+                        <p>Active Staff</p>
+                        <h3 id="activeStaff">0</h3>
+                    </div>
+                </div>
+
+                <div class="staff-stat-card">
+                    <div class="staff-stat-icon">
+                        <i class="fa-solid fa-user-slash"></i>
+                    </div>
+                    <div>
+                        <p>Inactive Staff</p>
+                        <h3 id="inactiveStaff">0</h3>
+                    </div>
+                </div>
+
+                <div class="staff-stat-card">
+                    <div class="staff-stat-icon">
+                        <i class="fa-solid fa-person-chalkboard"></i>
+                    </div>
+                    <div>
+                        <p>Teachers</p>
+                        <h3 id="teacherStaff">0</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- ================= SEARCH / FILTER ================= -->
+            <div class="filter-card">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchStaff"
+                        placeholder="Search by name, staff code or email..."
+                    >
+                </div>
+
+                <div class="staff-filters">
+                    <select id="staffSubjectFilter">
+                        <option value="">All Subjects</option>
+                        <option>English</option>
+                        <option>Tamil</option>
+                        <option>Mathematics</option>
+                        <option>Science</option>
+                        <option>Social Science</option>
+                        <option>Computer Science</option>
+                        <option>Physics</option>
+                        <option>Chemistry</option>
+                        <option>Biology</option>
+                        <option>Other</option>
+                    </select>
+
+                    <select id="staffStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+
+                    <select id="staffClassFilter">
+                        <option value="">All Classes</option>
+                        <option>LKG</option>
+                        <option>UKG</option>
+                        <option value="1">Class 1</option>
+                        <option value="2">Class 2</option>
+                        <option value="3">Class 3</option>
+                        <option value="4">Class 4</option>
+                        <option value="5">Class 5</option>
+                        <option value="6">Class 6</option>
+                        <option value="7">Class 7</option>
+                        <option value="8">Class 8</option>
+                        <option value="9">Class 9</option>
+                        <option value="10">Class 10</option>
+                        <option value="11">Class 11</option>
+                        <option value="12">Class 12</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- ================= STAFF TABLE ================= -->
+            <div class="table-card">
+
+                <div class="table-header">
+                    <div>
+                        <h3>Staff List</h3>
+                        <p id="staffTotal">Total Staff: 0</p>
+                    </div>
+
+                    <button id="refreshStaffBtn" class="refresh-btn" type="button">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+                </div>
+
+                <p id="staffMessage" class="staff-message" role="status"></p>
+
+                <div class="staff-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>S.NO</th>
+                                <th>Staff Code</th>
+                                <th>Staff Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Designation</th>
+                                <th>Subject</th>
+                                <th>Class / Section</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="staffTableBody">
+                            <tr>
+                                <td colspan="10" style="text-align:center;padding:25px">
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+                                    Loading staff...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+
+    <!-- ================= ADD / EDIT STAFF MODAL ================= -->
+    <div class="staff-modal" id="staffModal" role="dialog"
+         aria-modal="true" aria-labelledby="staffModalTitle">
+
+        <div class="staff-modal-content">
+
+            <div class="staff-modal-header">
+                <div>
+                    <h2 id="staffModalTitle">Add Staff</h2>
+                    <p>Enter staff details and class allocation.</p>
+                </div>
+
+                <button type="button" class="staff-close" id="closeStaffModal"
+                        aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+
+            <form id="staffForm">
+
+                <input type="hidden" id="staffId">
+
+                <div class="staff-form-grid">
+
+                    <div class="staff-form-group">
+                        <label for="staffCode">Staff Code <span>*</span></label>
+                        <input type="text" id="staffCode"
+                               placeholder="STAFF001" required maxlength="30">
+                    </div>
+
+                    <div class="staff-form-group">
+                        <label for="staffName">Full Name <span>*</span></label>
+                        <input type="text" id="staffName"
+                               placeholder="Enter staff name" required maxlength="100">
+                    </div>
+
+                    <div class="staff-form-group">
+                        <label for="staffEmail">Email <span>*</span></label>
+                        <input type="email" id="staffEmail"
+                               placeholder="staff@example.com" required maxlength="150">
+                    </div>
+
+                    <div class="staff-form-group">
+                        <label for="staffPhone">Phone</label>
+                        <input type="tel" id="staffPhone"
+                               placeholder="Enter phone number" maxlength="20">
+                    </div>
+
+                    <div class="staff-form-group">
+                        <label for="staffQualification">Qualification</label>
+                        <input type="text" id="staffQualification"
+                               placeholder="B.Sc., M.Sc., B.Ed." maxlength="100">
+                    </div>
+
+                    <div class="staff-form-group">
+                        <label for="staffDesignation">Designation <span>*</span></label>
+                        <select id="staffDesignation" required>
+                            <option value="">Select designation</option>
+                            <option>Teacher</option>
+                            <option>Head Teacher</option>
+                            <option>Principal</option>
+                            <option>Administrator</option>
+                            <option>Accountant</option>
+                            <option>Office Staff</option>
+                            <option>Librarian</option>
+                            <option>Lab Assistant</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="staff-form-group">
+                        <label for="staffDepartment">Department</label>
+                        <input type="text" id="staffDepartment"
+                               placeholder="Academic / Administration" maxlength="100">
+                    </div>
+
+                    <div class="staff-form-group">
+                        <label for="staffSubject">Subject</label>
+                        <select id="staffSubject">
+                            <option value="">Select subject</option>
+                            <option>English</option>
+                            <option>Tamil</option>
+                            <option>Mathematics</option>
+                            <option>Science</option>
+                            <option>Social Science</option>
+                            <option>Computer Science</option>
+                            <option>Physics</option>
+                            <option>Chemistry</option>
+                            <option>Biology</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="staff-form-group">
+                        <label for="allocatedClass">Allocated Class</label>
+                        <select id="allocatedClass">
+                            <option value="">Not allocated</option>
+                            <option>LKG</option>
+                            <option>UKG</option>
+                            <option value="1">Class 1</option>
+                            <option value="2">Class 2</option>
+                            <option value="3">Class 3</option>
+                            <option value="4">Class 4</option>
+                            <option value="5">Class 5</option>
+                            <option value="6">Class 6</option>
+                            <option value="7">Class 7</option>
+                            <option value="8">Class 8</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
+                        </select>
+                    </div>
+
+                    <div class="staff-form-group">
+                        <label for="allocatedSection">Section</label>
+                        <select id="allocatedSection">
+                            <option value="">Not allocated</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                            <option>D</option>
+                        </select>
+                    </div>
+
+                    <div class="staff-form-group">
+                        <label for="staffStatus">Status <span>*</span></label>
+                        <select id="staffStatus" required>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+
+                    <div class="staff-form-group">
+                        <label for="staffPassword">
+                            Password <span id="passwordStar">*</span>
+                        </label>
+                        <input type="password" id="staffPassword"
+                               minlength="8" autocomplete="new-password"
+                               placeholder="Enter staff login password">
+                        <small id="passwordHint">
+                            Required for new staff. Minimum 8 characters.
+                        </small>
+                    </div>
+
+                </div>
+
+                <p id="staffFormMessage" class="staff-message" role="alert"></p>
+
+                <div class="staff-form-actions">
+                    <button type="button" class="staff-cancel-btn" id="cancelStaffBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="staff-save-btn" id="saveStaffBtn">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Staff
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+
+    <!-- ================= VIEW STAFF MODAL ================= -->
+    <div class="staff-modal" id="viewStaffModal" role="dialog"
+         aria-modal="true" aria-labelledby="viewStaffName">
+
+        <div class="staff-modal-content staff-view-card">
+
+            <div class="staff-modal-header">
+                <div>
+                    <h2>Staff Details</h2>
+                    <p>Staff profile and allocation information.</p>
+                </div>
+
+                <button type="button" class="staff-close" id="closeViewStaff"
+                        aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div style="text-align:center;margin-bottom:20px">
+                <div class="staff-stat-icon"
+                     style="margin:0 auto 12px;width:65px;height:65px;font-size:25px">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h2 id="viewStaffName">-</h2>
+                <p id="viewStaffCode" style="margin-top:7px;color:#718096">-</p>
+            </div>
+
+            <div class="staff-detail-row">
+                <span>Email</span>
+                <strong id="viewStaffEmail">-</strong>
+            </div>
+
+            <div class="staff-detail-row">
+                <span>Phone</span>
+                <strong id="viewStaffPhone">-</strong>
+            </div>
+
+            <div class="staff-detail-row">
+                <span>Qualification</span>
+                <strong id="viewStaffQualification">-</strong>
+            </div>
+
+            <div class="staff-detail-row">
+                <span>Designation</span>
+                <strong id="viewStaffDesignation">-</strong>
+            </div>
+
+            <div class="staff-detail-row">
+                <span>Department</span>
+                <strong id="viewStaffDepartment">-</strong>
+            </div>
+
+            <div class="staff-detail-row">
+                <span>Subject</span>
+                <strong id="viewStaffSubject">-</strong>
+            </div>
+
+            <div class="staff-detail-row">
+                <span>Class / Section</span>
+                <strong id="viewStaffClass">-</strong>
+            </div>
+
+            <div class="staff-detail-row">
+                <span>Status</span>
+                <strong id="viewStaffStatus">-</strong>
+            </div>
+
+            <div class="staff-form-actions">
+                <button type="button" class="staff-cancel-btn" id="viewCloseBtn">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Staff JavaScript -->
+    <script src="js/staff.js"></script>
+
+</body>
+</html>

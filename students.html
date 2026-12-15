@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management - Yogi Academy</title>
+
+    <!-- Font Awesome -->
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+    <!-- Students CSS -->
+    <link rel="stylesheet" href="css/students.css">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo-area">
+            <h2>Yogi Academy</h2>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="admin-dashboard.html">
+                <i class="fa-solid fa-gauge"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="students.html" class="active">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Students</span>
+            </a>
+
+            <a href="staff.html">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <span>Staff</span>
+            </a>
+
+            <a href="classes.html">
+                <i class="fa-solid fa-school"></i>
+                <span>Classes</span>
+            </a>
+
+            <a href="subjects.html">
+                <i class="fa-solid fa-book"></i>
+                <span>Subjects</span>
+            </a>
+
+            <a href="attendance.html">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="marks.html">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Marks</span>
+            </a>
+
+            <a href="fees.html">
+                <i class="fa-solid fa-money-bill"></i>
+                <span>Fees</span>
+            </a>
+
+            <a href="notices.html">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Notices</span>
+            </a>
+
+            <a href="admin-profile.html">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="page-title">
+                <h1>Student Management</h1>
+                <p>Manage academy students</p>
+            </div>
+
+            <div class="admin-info">
+
+                <div class="notification">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>0</span>
+                </div>
+
+                <div class="admin-name" id="adminName">
+                    Admin
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+        <section class="content">
+
+
+            <!-- PAGE HEADER -->
+            <div class="content-header">
+
+                <div>
+                    <h2>Students</h2>
+                    <p>View, add and manage student details.</p>
+                </div>
+
+                <button class="add-student-btn" id="addStudentBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Student
+                </button>
+
+            </div>
+
+
+            <!-- ================= SEARCH / FILTER ================= -->
+            <div class="filter-card">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchStudent"
+                        placeholder="Search by name, admission no or email..."
+                    >
+
+                </div>
+
+                <select id="classFilter">
+
+                    <option value="">All Classes</option>
+                    <option value="LKG">LKG</option>
+                    <option value="UKG">UKG</option>
+                    <option value="1">Class 1</option>
+                    <option value="2">Class 2</option>
+                    <option value="3">Class 3</option>
+                    <option value="4">Class 4</option>
+                    <option value="5">Class 5</option>
+                    <option value="6">Class 6</option>
+                    <option value="7">Class 7</option>
+                    <option value="8">Class 8</option>
+                    <option value="9">Class 9</option>
+                    <option value="10">Class 10</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+
+                </select>
+
+                <select id="statusFilter">
+
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ================= STUDENT TABLE ================= -->
+            <div class="table-card">
+
+                <div class="table-header">
+
+                    <div>
+                        <h3>Student List</h3>
+                        <p id="studentTotal">Total Students: 0</p>
+                    </div>
+
+                    <button id="refreshBtn" class="refresh-btn">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>S.NO</th>
+                                <th>Admission No</th>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Class</th>
+                                <th>Section</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="studentTableBody">
+
+                            <!-- Students will load here using JavaScript -->
+
+                            <tr>
+                                <td colspan="9" class="loading">
+                                    <i class="fa-solid fa-spinner fa-spin"></i>
+                                    Loading students...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= ADD STUDENT MODAL ================= -->
+
+    <div class="modal" id="studentModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="modalTitle">Add Student</h2>
+                    <p>Enter student details</p>
+                </div>
+
+                <button class="close-btn" id="closeModal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+
+            <!-- STUDENT FORM -->
+
+            <form id="studentForm">
+
+                <input type="hidden" id="studentId">
+
+
+                <div class="form-grid">
+
+                    <!-- Admission Number -->
+                    <div class="form-group">
+
+                        <label>
+                            Admission Number
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="admissionNo"
+                            placeholder="Example: YGA2026001"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+
+                        <label>
+                            Full Name
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter student name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="form-group">
+
+                        <label>
+                            Email
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="student@example.com"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <label>
+                            Password
+                            <span>*</span>
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Phone -->
+                    <div class="form-group">
+
+                        <label>Student Phone</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter phone number"
+                        >
+
+                    </div>
+
+
+                    <!-- Mother Name -->
+<div class="form-group">
+    <label>Mother Name</label>
+
+    <input
+        type="text"
+        id="motherName"
+        placeholder="Enter mother's name"
+    >
+</div>
+
+<!-- Father Name -->
+<div class="form-group">
+    <label>Father Name</label>
+
+    <input
+        type="text"
+        id="fatherName"
+        placeholder="Enter father's name"
+    >
+</div>
+
+<!-- Mother Phone -->
+<div class="form-group">
+    <label>Mother Phone</label>
+
+    <input
+        type="tel"
+        id="motherPhone"
+        placeholder="Enter mother's phone"
+    >
+</div>
+
+<!-- Father Phone -->
+<div class="form-group">
+    <label>Father Phone</label>
+
+    <input
+        type="tel"
+        id="fatherPhone"
+        placeholder="Enter father's phone"
+    >
+</div>
+                    <!-- Class -->
+                    <div class="form-group">
+
+                        <label>Class</label>
+
+                        <select id="className">
+
+                            <option value="">Select Class</option>
+
+                            <option value="LKG">LKG</option>
+                            <option value="UKG">UKG</option>
+
+                            <option value="1">Class 1</option>
+                            <option value="2">Class 2</option>
+                            <option value="3">Class 3</option>
+                            <option value="4">Class 4</option>
+                            <option value="5">Class 5</option>
+                            <option value="6">Class 6</option>
+                            <option value="7">Class 7</option>
+                            <option value="8">Class 8</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Section -->
+                    <div class="form-group">
+
+                        <label>Section</label>
+
+                        <select id="section">
+
+                            <option value="">Select Section</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Status -->
+                    <div class="form-group">
+
+                        <label>Status</label>
+
+                        <select id="status">
+
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+
+                        </select>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Address -->
+
+                <div class="form-group full-width">
+
+                    <label>Address</label>
+
+                    <textarea
+                        id="address"
+                        rows="3"
+                        placeholder="Enter student address"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- FORM BUTTONS -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                    >
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Student
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+    <!-- =========================================
+     VIEW STUDENT CARD MODAL
+========================================= -->
+
+<div class="view-modal" id="viewStudentModal">
+
+    <div class="student-card">
+
+        <!-- Close Button -->
+        <button
+            type="button"
+            class="view-close"
+            onclick="closeViewStudent()"
+            aria-label="Close"
+>
+           <i class="fa-solid fa-xmark"></i>
+        </button>
+
+
+        <!-- Student Header -->
+        <div class="student-card-header">
+
+            <div class="student-avatar" id="viewAvatar">
+                S
+            </div>
+
+            <div class="student-header-info">
+
+                <h2 id="viewName">
+                    Student Name
+                </h2>
+
+                <p id="viewAdmission">
+                    Admission No: -
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Student Details -->
+        <div class="student-card-body">
+
+            <!-- Email -->
+            <div class="detail-item">
+
+                <span>
+                    <i class="fa-solid fa-envelope"></i>
+                    Email
+                </span>
+
+                <strong id="viewEmail">
+                    -
+                </strong>
+
+            </div>
+
+
+            <!-- Phone -->
+            <div class="detail-item">
+
+                <span>
+                    <i class="fa-solid fa-phone"></i>
+                    Phone
+                </span>
+
+                <strong id="viewPhone">
+                    -
+                </strong>
+
+            </div>
+
+
+            <!-- Parent Name -->
+            <!-- Father Name -->
+        <!-- Father Name -->
+<div class="detail-item">
+    <span>
+        <i class="fa-solid fa-user"></i>
+        Father Name
+    </span>
+    <strong id="viewFatherName">-</strong>
+</div>
+
+<!-- Mother Name -->
+<div class="detail-item">
+    <span>
+        <i class="fa-solid fa-user"></i>
+        Mother Name
+    </span>
+    <strong id="viewMotherName">-</strong>
+</div>
+
+<!-- Father Phone -->
+<div class="detail-item">
+    <span>
+        <i class="fa-solid fa-phone"></i>
+        Father Phone
+    </span>
+    <strong id="viewFatherPhone">-</strong>
+</div>
+
+<!-- Mother Phone -->
+<div class="detail-item">
+    <span>
+        <i class="fa-solid fa-phone"></i>
+        Mother Phone
+    </span>
+    <strong id="viewMotherPhone">-</strong>
+</div>
+            <!-- Class -->
+            <div class="detail-item">
+
+                <span>
+                    <i class="fa-solid fa-school"></i>
+                    Class
+                </span>
+
+                <strong id="viewClass">
+                    -
+                </strong>
+
+            </div>
+
+
+            <!-- Section -->
+            <div class="detail-item">
+
+                <span>
+                    <i class="fa-solid fa-layer-group"></i>
+                    Section
+                </span>
+
+                <strong id="viewSection">
+                    -
+                </strong>
+
+            </div>
+
+
+            <!-- Status -->
+            <div class="detail-item">
+
+                <span>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Status
+                </span>
+
+                <strong id="viewStatus">
+                    -
+                </strong>
+
+            </div>
+
+
+            <!-- Address -->
+            <div class="detail-item address-item">
+
+                <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Address
+                </span>
+
+                <strong id="viewAddress">
+                    -
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- ================= JS ================= -->
+
+    <script src="/js/students.js"></script>
+
+</body>
+</html>
